@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>咸阳梦核 · 秦始皇御驾喜羊羊摇摇车</title>
+</head>
+<body>
+  <div id="canvas-container"></div>
+  <div id="dreamcore-vignette" class="dreamcore-vignette"></div>
+
+  <div id="hud" class="hud">
+    <div class="hud-header">
+      <div class="title-block">
+        <span class="seal-tag">咸阳宫 · 梦核幻境</span>
+        <h1>秦始皇坐喜羊羊儿童摇摇车</h1>
+      </div>
+      <button id="btn-toggle-hud" class="icon-btn" title="收起/展开面板">☰</button>
+    </div>
+
+    <div id="hud-body" class="hud-body">
+      <div class="section">
+        <div class="section-label">机位视角</div>
+        <div class="cam-grid">
+          <button class="cam-btn active" data-cam="hero">帝王主视角</button>
+          <button class="cam-btn" data-cam="face">御容特写</button>
+          <button class="cam-btn" data-cam="ride">摇摇车细节</button>
+          <button class="cam-btn" data-cam="palace">大殿全景</button>
+          <button class="cam-btn" data-cam="low">仰视威仪</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">投币与儿歌</div>
+        <div class="btn-row">
+          <button id="btn-coin" class="primary-btn">🪙 投币摇摆 / 暂停</button>
+          <button id="btn-music" class="secondary-btn">🎵 儿歌：关闭</button>
+        </div>
+        <div class="btn-row">
+          <button id="btn-vocal-mode" class="secondary-btn">🎼 模式：纯儿歌</button>
+        </div>
+        <div class="track-grid">
+          <button class="track-btn active" data-track="medley">串烧轮播</button>
+          <button class="track-btn" data-track="jiazu">爸爸的爸爸</button>
+          <button class="track-btn" data-track="youeryuan">我上幼儿园</button>
+        </div>
+        <div class="slider-row">
+          <label for="slider-speed">摇摆节奏</label>
+          <input id="slider-speed" type="range" min="0.5" max="1.8" step="0.05" value="1.0" />
+          <span id="val-speed">1.00×</span>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">灯光与梦核氛围</div>
+        <div class="light-grid">
+          <button class="light-preset-btn active" data-light="dreamcore">咸阳梦核</button>
+          <button class="light-preset-btn" data-light="moonlight">幽蓝月夜</button>
+          <button class="light-preset-btn" data-light="candle">金殿烛火</button>
+          <button class="light-preset-btn" data-light="disco">迪厅霓虹</button>
+        </div>
+        <div class="slider-row">
+          <label for="slider-moon">月光主灯</label>
+          <input id="slider-moon" type="range" min="0.0" max="3.5" step="0.05" value="1.95" />
+          <span id="val-moon" class="slider-val">1.95</span>
+        </div>
+        <div class="slider-row">
+          <label for="slider-key">御前聚光</label>
+          <input id="slider-key" type="range" min="0" max="30" step="0.5" value="14" />
+          <span id="val-key" class="slider-val">14.0</span>
+        </div>
+        <div class="slider-row">
+          <label for="slider-neon">摇车霓虹</label>
+          <input id="slider-neon" type="range" min="0.0" max="2.4" step="0.05" value="1.0" />
+          <span id="val-neon" class="slider-val">1.00</span>
+        </div>
+        <div class="slider-row">
+          <label for="slider-lamp">宫灯烛火</label>
+          <input id="slider-lamp" type="range" min="0.0" max="2.2" step="0.05" value="1.0" />
+          <span id="val-lamp" class="slider-val">1.00</span>
+        </div>
+        <div class="slider-row">
+          <label for="slider-fog">梦核雾气</label>
+          <input id="slider-fog" type="range" min="0.0" max="2.0" step="0.05" value="1.0" />
+          <span id="val-fog" class="slider-val">1.00</span>
+        </div>
+        <div class="slider-row">
+          <label for="slider-exposure">画面曝光</label>
+          <input id="slider-exposure" type="range" min="0.7" max="1.55" step="0.02" value="1.12" />
+          <span id="val-exposure" class="slider-val">1.12</span>
+        </div>
+        <div class="slider-row">
+          <label for="slider-ao">环境闭塞</label>
+          <input id="slider-ao" type="range" min="0.0" max="1.0" step="0.05" value="0.78" />
+          <span id="val-ao" class="slider-val">0.78</span>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">渲染与导出</div>
+        <div class="btn-row">
+          <button id="btn-render-mode" class="accent-btn">✦ 切换路径追踪 (Path Tracing)</button>
+        </div>
+        <div class="btn-row">
+          <button id="btn-dreamcore-filter" class="secondary-btn active">🎞️ 梦核胶片：开启</button>
+        </div>
+        <div class="btn-row">
+          <button id="btn-record-video" class="record-btn">🎬 录制导演剪辑版 (49s)</button>
+        </div>
+        <div id="pt-status" class="status-line">实时 PBR + GTAO 环境光闭塞 + 梦核泛光</div>
+      </div>
+
+      <div class="hint-line">左键拖拽旋转 · 右键平移 · 滚轮缩放 · 空格投币/暂停</div>
+    </div>
+  </div>
+
+  <div id="lyric-bar" class="lyric-bar hidden">
+    <span id="lyric-song" class="lyric-song">《家族歌》</span>
+    <span id="lyric-text" class="lyric-text">♪ 爸爸的爸爸叫什么？爸爸的爸爸叫爷爷！ ♪</span>
+  </div>
+
+  <div id="loading-overlay" class="loading-overlay">
+    <div class="loading-card">
+      <div class="loading-seal">秦</div>
+      <div id="loading-text">正在雕琢御容冕冠与咸阳宫殿…</div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
